@@ -1,0 +1,50 @@
+{
+  "name": "nextpilot",
+  "version": "1.0.0",
+  "description": "NextPilot CLI — init, doctor, and future generators for NextPilot projects.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NextPilot Contributors",
+  "homepage": "https://nextpilot.dev",
+  "bugs": {
+    "url": "https://github.com/nextpilot/nextpilot/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nextpilot/nextpilot",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "nextpilot",
+    "nextjs",
+    "cli",
+    "scaffold",
+    "init",
+    "doctor",
+    "react",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "sideEffects": false,
+  "bin": {
+    "nextpilot": "./dist/cli.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --forceExit",
+    "test:watch": "jest --watch",
+    "clean": "rm -rf dist .turbo coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.10"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

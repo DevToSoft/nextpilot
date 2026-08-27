@@ -1,0 +1,56 @@
+{
+  "name": "@nextpilot/core",
+  "version": "1.0.0",
+  "description": "Core configuration, error system, shared types, and environment handling for NextPilot.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NextPilot Contributors",
+  "homepage": "https://nextpilot.dev",
+  "bugs": {
+    "url": "https://github.com/nextpilot/nextpilot/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nextpilot/nextpilot",
+    "directory": "packages/core"
+  },
+  "keywords": [
+    "nextpilot",
+    "nextjs",
+    "react",
+    "typescript",
+    "config",
+    "errors",
+    "utilities"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./internal": {
+      "types": "./dist/internal.d.ts",
+      "import": "./dist/internal.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --forceExit",
+    "test:watch": "jest --watch",
+    "clean": "rm -rf dist .turbo coverage"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.10"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

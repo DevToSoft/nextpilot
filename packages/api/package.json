@@ -1,0 +1,81 @@
+{
+  "name": "@nextpilot/api",
+  "version": "1.0.0",
+  "description": "Smart API client for NextPilot: usePilotQuery, usePilotMutation, cache, deduplication, retry, timeout, cancellation.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NextPilot Contributors",
+  "homepage": "https://nextpilot.dev",
+  "bugs": {
+    "url": "https://github.com/nextpilot/nextpilot/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nextpilot/nextpilot",
+    "directory": "packages/api"
+  },
+  "keywords": [
+    "nextpilot",
+    "nextjs",
+    "react",
+    "typescript",
+    "data-fetching",
+    "cache",
+    "swr",
+    "hooks",
+    "query",
+    "mutation"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup && node -e \"const fs=require('fs');const f='dist/react.js';const c=fs.readFileSync(f,'utf8');if(!c.startsWith('\\\"use client\\\"')){fs.writeFileSync(f,'\\\"use client\\\"\\n'+c);console.log('Injected \\\"use client\\\" into react.js')}\"",
+    "dev": "tsup --watch",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --forceExit",
+    "test:watch": "jest --watch",
+    "clean": "rm -rf dist .turbo coverage"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.6",
+    "@types/node": "^20.16.10",
+    "@types/react": "^18.3.11",
+    "jsdom": "^30.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "dependencies": {
+    "@nextpilot/core": "^1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
