@@ -1,6 +1,6 @@
 {
   "name": "@nextpilot/core",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Core configuration, error system, shared types, and environment handling for NextPilot.",
   "type": "module",
   "license": "MIT",
