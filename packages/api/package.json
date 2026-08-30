@@ -7,11 +7,11 @@
   "author": "NextPilot Contributors",
   "homepage": "https://nextpilot.devtosoft.tech",
   "bugs": {
-    "url": "https://github.com/nextpilot/nextpilot/issues"
+    "url": "https://github.com/DevToSoft/nextpilot/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nextpilot/nextpilot",
+    "url": "https://github.com/DevToSoft/nextpilot",
     "directory": "packages/api"
   },
   "keywords": [

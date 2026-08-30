@@ -1,17 +1,17 @@
 {
   "name": "@nextpilot/core",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Core configuration, error system, shared types, and environment handling for NextPilot.",
   "type": "module",
   "license": "MIT",
   "author": "NextPilot Contributors",
   "homepage": "https://nextpilot.devtosoft.tech",
   "bugs": {
-    "url": "https://github.com/nextpilot/nextpilot/issues"
+    "url": "https://github.com/DevToSoft/nextpilot/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nextpilot/nextpilot",
+    "url": "https://github.com/DevToSoft/nextpilot",
     "directory": "packages/core"
   },
   "keywords": [
@@ -37,7 +37,11 @@
       "import": "./dist/internal.js"
     }
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
