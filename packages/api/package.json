@@ -1,6 +1,6 @@
 {
   "name": "@nextpilot/api",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Smart API client for NextPilot: usePilotQuery, usePilotMutation, cache, deduplication, retry, timeout, cancellation.",
   "type": "module",
   "license": "MIT",
