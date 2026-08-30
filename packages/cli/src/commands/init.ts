@@ -31,7 +31,7 @@ export interface InitOptions {
 const CONFIG_CONTENT = `/**
  * NextPilot configuration.
  *
- * Docs: https://nextpilot.dev/docs/config
+ * Docs: https://nextpilot.devtosoft.tech/docs/config
  * This file is safe to import from both server and client code; avoid putting
  * secrets here — use environment variables for anything sensitive.
  */
