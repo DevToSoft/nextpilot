@@ -12,4 +12,5 @@ export default defineConfig({
   banner: { js: '#!/usr/bin/env node' },
   minify: true,
   minifyIdentifiers: true,
+  external: ['../package.json'],
 });

@@ -8,11 +8,13 @@
  *   nextpilot --help
  */
 
+import { createRequire } from 'node:module';
 import { init } from './commands/init.js';
 import { doctor } from './commands/doctor.js';
 import { log, banner } from './log.js';
 
-const VERSION = '1.0.0';
+const require = createRequire(import.meta.url);
+const VERSION: string = require('../package.json').version;
 
 interface ParsedArgs {
   command: string | null;

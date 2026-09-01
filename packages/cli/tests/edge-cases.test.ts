@@ -8,10 +8,13 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const CLI_PATH = join(__dirname, '..', 'dist', 'cli.js');
+const require = createRequire(import.meta.url);
+const CLI_VERSION: string = require('../package.json').version;
 
 async function setupProject(files: Record<string, string> = {}): Promise<string> {
   const dir = await mkdtemp(join(tmpdir(), 'np-cli-edge-'));
@@ -195,7 +198,7 @@ describe('CLI edge: misc', () => {
     const dir = await setupProject({});
     const { stdout, code } = runCli(dir, ['--version']);
     expect(code).toBe(0);
-    expect(stdout.trim()).toBe('1.0.0');
+    expect(stdout.trim()).toBe(CLI_VERSION);
     await rm(dir, { recursive: true, force: true });
   });
 
@@ -203,7 +206,7 @@ describe('CLI edge: misc', () => {
     const dir = await setupProject({});
     const { stdout, code } = runCli(dir, ['-v']);
     expect(code).toBe(0);
-    expect(stdout.trim()).toBe('1.0.0');
+    expect(stdout.trim()).toBe(CLI_VERSION);
     await rm(dir, { recursive: true, force: true });
   });
 

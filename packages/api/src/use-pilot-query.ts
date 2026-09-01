@@ -68,6 +68,12 @@ export function usePilotQuery<TData = unknown>(
   const [error, setError] = useState<PilotError | undefined>(undefined);
   const requestIdRef = useRef(0);
 
+  // Keep a ref to the latest options so effects/callbacks always read the
+  // current values without re-running on every render (avoids stale closures
+  // and infinite loops from unstable object references).
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
+
   // Serialize options for the effect dependency array without the `enabled`/`refetchOnMount` flags.
   const {
     enabled: _enabled,
@@ -75,6 +81,7 @@ export function usePilotQuery<TData = unknown>(
     ...fetchOptions
   } = options;
   const fetchOptionsKey = useMemo(() => JSON.stringify(stabilize(fetchOptions)), [fetchOptions]);
+  const refetchOnMount = options.refetchOnMount === true;
 
   useEffect(() => {
     if (!enabled || !path) {
@@ -88,8 +95,8 @@ export function usePilotQuery<TData = unknown>(
     let active = true;
     client
       .query<TData>(path, {
-        ...(options as QueryOptions<TData>),
-        force: options.refetchOnMount === true,
+        ...(optionsRef.current as QueryOptions<TData>),
+        force: refetchOnMount,
       })
       .then(() => {
         if (active && requestId === requestIdRef.current) setLoading(false);
@@ -104,7 +111,7 @@ export function usePilotQuery<TData = unknown>(
     return () => {
       active = false;
     };
-  }, [client, path, enabled, cacheKey, fetchOptionsKey, options.refetchOnMount]);
+  }, [client, path, enabled, cacheKey, fetchOptionsKey, refetchOnMount]);
 
   // Refetch when the cache entry is invalidated (removed) while the hook is mounted.
   const prevDataRef = useRef<TData | undefined>(data);
@@ -120,7 +127,7 @@ export function usePilotQuery<TData = unknown>(
       setError(undefined);
       let active = true;
       client
-        .query<TData>(path, { ...(options as QueryOptions<TData>), force: true })
+        .query<TData>(path, { ...(optionsRef.current as QueryOptions<TData>), force: true })
         .then(() => {
           if (active && requestId === requestIdRef.current) setLoading(false);
         })
@@ -142,7 +149,7 @@ export function usePilotQuery<TData = unknown>(
     setLoading(true);
     setError(undefined);
     try {
-      await client.query<TData>(path, { ...(options as QueryOptions<TData>), force: true });
+      await client.query<TData>(path, { ...(optionsRef.current as QueryOptions<TData>), force: true });
       if (requestId === requestIdRef.current) setLoading(false);
     } catch (err) {
       if (requestId === requestIdRef.current) {
